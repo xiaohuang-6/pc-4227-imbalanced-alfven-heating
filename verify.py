@@ -233,9 +233,29 @@ def check_shards_and_summary(shards: List[dict], summary: dict) -> dict:
                 )
                 for r in runs
             ])
-            ts_late = [runs[0]["series"][k]["t"] for k in range(8, 33)]
-            ki_late = [sum(r["series"][k]["species"][0]["kinetic"] - r["series"][0]["species"][0]["kinetic"] for r in runs) / len(runs) for k in range(8, 33)]
-            ke_late = [sum(r["series"][k]["species"][1]["kinetic"] - r["series"][0]["species"][1]["kinetic"] for r in runs) / len(runs) for k in range(8, 33)]
+            ts_all = [runs[0]["series"][k]["t"] for k in range(33)]
+            dki_all = [sum(r["series"][k]["species"][0]["kinetic"] - r["series"][0]["species"][0]["kinetic"] for r in runs) / len(runs) for k in range(33)]
+            dke_all = [sum(r["series"][k]["species"][1]["kinetic"] - r["series"][0]["species"][1]["kinetic"] for r in runs) / len(runs) for k in range(33)]
+            dri_all = [sum(r["series"][k]["species"][0]["random"] - r["series"][0]["species"][0]["random"] for r in runs) / len(runs) for k in range(33)]
+            dre_all = [sum(r["series"][k]["species"][1]["random"] - r["series"][0]["species"][1]["random"] for r in runs) / len(runs) for k in range(33)]
+            em_all = [sum(r["series"][k]["Elsasser_minus"] for r in runs) / len(runs) for k in range(33)]
+            assert all(dke_all[k] > 0.0 for k in range(1, 33)), f"non-positive ensemble dEk_e c={cid} ppc={ppc}"
+            ratios_all = [(ts_all[k], dki_all[k] / dke_all[k]) for k in range(1, 33)]
+            ratios_60 = [(t, v) for t, v in ratios_all if t >= 60.0]
+            n_neg_all = sum(1 for _, v in ratios_all if v < 0.0)
+            r_min_all = min(ratios_all, key=lambda x: x[1])
+            r_max_all = max(ratios_all, key=lambda x: x[1])
+            r_min_60 = min(ratios_60, key=lambda x: x[1])
+            r_max_60 = max(ratios_60, key=lambda x: x[1])
+            rr_60 = [dri_all[k] / dre_all[k] for k in range(1, 33) if ts_all[k] >= 60.0]
+            em_pairs = list(zip(ts_all, em_all))
+            em_pk = max(em_pairs, key=lambda x: x[1])
+            em_min_after = min([x for x in em_pairs if x[0] >= em_pk[0]], key=lambda x: x[1])
+            if ppc == 32:
+                assert n_neg_all >= 2, f"expected negative intermediate dEk_i/dEk_e in c={cid} ppc=32"
+            ts_late = ts_all[8:33]
+            ki_late = dki_all[8:33]
+            ke_late = dke_all[8:33]
             et_late = [sum(r["series"][k]["Etot"] - r["series"][0]["Etot"] for r in runs) / len(runs) for k in range(8, 33)]
             sr = summary["strata"][2 * cid + (0 if ppc == 16 else 1)]
             assert sr["case"] == cid and sr["ppc"] == ppc
@@ -244,10 +264,27 @@ def check_shards_and_summary(shards: List[dict], summary: dict) -> dict:
             assert math.isclose(sr["dEtot_mean"], m_det, rel_tol=1e-9, abs_tol=1e-12)
             assert math.isclose(sr["dEk_i_mean"], m_dki, rel_tol=1e-9, abs_tol=1e-12)
             assert math.isclose(sr["dEk_e_mean"], m_dke, rel_tol=1e-9, abs_tol=1e-12)
-            assert math.isclose(sr["Qi_Qe_kinetic"], m_dki / m_dke, rel_tol=1e-9, abs_tol=1e-12), (
-                f"summary Qi_Qe_kinetic mismatch c={cid} ppc={ppc}"
+            assert math.isclose(sr["dEk_i_over_dEk_e_end"], m_dki / m_dke, rel_tol=1e-9, abs_tol=1e-12), (
+                f"summary dEk_i_over_dEk_e_end mismatch c={cid} ppc={ppc}"
             )
-            assert math.isclose(sr["Qi_Qe_random"], m_dri / m_dre, rel_tol=1e-9, abs_tol=1e-12)
+            assert math.isclose(sr["dRand_i_over_dRand_e_end"], m_dri / m_dre, rel_tol=1e-9, abs_tol=1e-12)
+            assert sr["dEk_i_over_dEk_e_n_neg_t_gt_0"] == n_neg_all
+            assert math.isclose(sr["dEk_i_over_dEk_e_min_t_gt_0"], r_min_all[1], rel_tol=1e-9, abs_tol=1e-12)
+            assert math.isclose(sr["dEk_i_over_dEk_e_min_t_gt_0_t"], r_min_all[0], abs_tol=1e-6)
+            assert math.isclose(sr["dEk_i_over_dEk_e_max_t_gt_0"], r_max_all[1], rel_tol=1e-9, abs_tol=1e-12)
+            assert math.isclose(sr["dEk_i_over_dEk_e_max_t_gt_0_t"], r_max_all[0], abs_tol=1e-6)
+            assert math.isclose(sr["dEk_i_over_dEk_e_min_t_ge_60"], r_min_60[1], rel_tol=1e-9, abs_tol=1e-12)
+            assert math.isclose(sr["dEk_i_over_dEk_e_min_t_ge_60_t"], r_min_60[0], abs_tol=1e-6)
+            assert math.isclose(sr["dEk_i_over_dEk_e_max_t_ge_60"], r_max_60[1], rel_tol=1e-9, abs_tol=1e-12)
+            assert math.isclose(sr["dEk_i_over_dEk_e_max_t_ge_60_t"], r_max_60[0], abs_tol=1e-6)
+            assert math.isclose(sr["dRand_i_over_dRand_e_min_t_ge_60"], min(rr_60), rel_tol=1e-9, abs_tol=1e-12)
+            assert math.isclose(sr["dRand_i_over_dRand_e_max_t_ge_60"], max(rr_60), rel_tol=1e-9, abs_tol=1e-12)
+            assert math.isclose(sr["Elsasser_minus_peak"], em_pk[1], rel_tol=1e-9, abs_tol=1e-12)
+            assert math.isclose(sr["Elsasser_minus_peak_t"], em_pk[0], abs_tol=1e-6)
+            assert math.isclose(sr["Elsasser_minus_min_after_peak"], em_min_after[1], rel_tol=1e-9, abs_tol=1e-12)
+            assert math.isclose(sr["Elsasser_minus_min_after_peak_t"], em_min_after[0], abs_tol=1e-6)
+            assert math.isclose(sr["Elsasser_minus_peak_over_init"], em_pk[1] / em_all[0], rel_tol=1e-9, abs_tol=1e-12)
+            assert math.isclose(sr["Elsasser_minus_end_over_init"], em_all[-1] / em_all[0], rel_tol=1e-9, abs_tol=1e-12)
             assert math.isclose(sr["sigma_c_0"], m_sc0, rel_tol=1e-9, abs_tol=1e-12)
             assert math.isclose(sr["sigma_c_f"], m_scf, rel_tol=1e-9, abs_tol=1e-12), (
                 f"summary sigma_c_f mismatch c={cid} ppc={ppc}"
@@ -266,12 +303,15 @@ def check_shards_and_summary(shards: List[dict], summary: dict) -> dict:
         i32, si32, e32, se32, t32, _ = strata_rows[(cid, 32)]
         ki0 = 2.0 * i32 - i16
         ke0 = 2.0 * e32 - e16
-        assert math.isclose(ex["Qi_Qe_kinetic_extrap_0"], ki0 / ke0, rel_tol=1e-9, abs_tol=1e-12)
+        assert math.isclose(ex["dEk_i_over_dEk_e_end_extrap_0"], ki0 / ke0, rel_tol=1e-9, abs_tol=1e-12)
         assert math.isclose(ex["dEtot_ratio_16_32"], t16 / t32, rel_tol=1e-9, abs_tol=1e-12)
-        assert math.isclose(ex["K19_Qi_Qe"], k19(ex["beta_i"], ex["Ti_Te"]), rel_tol=1e-9, abs_tol=1e-12)
         di = i32 - i16
         sdi = math.hypot(si32, si16)
         assert math.isclose(ex["shift_32_minus_16_dEk_i_z"], di / sdi, rel_tol=1e-9, abs_tol=1e-9)
+
+    lit = summary["literature_context_not_comparable"]
+    assert math.isclose(lit["K19_Eq2_steady_balanced_beta_i_0p025_tau_1"], k19(0.025, 1.0), rel_tol=1e-9, abs_tol=1e-12)
+    assert math.isclose(lit["K19_Eq2_steady_balanced_beta_i_0p100_tau_1"], k19(0.100, 1.0), rel_tol=1e-9, abs_tol=1e-12)
 
     # Verify local early ablations (all 8 cases), full fixed runs (4 corners), and thermal64 controls
     early = summary["local_controls"]["early_ablations_t16_rep1_ppc32"]
@@ -290,7 +330,11 @@ def check_shards_and_summary(shards: List[dict], summary: dict) -> dict:
         oa = row["orig_archive"]
         assert fx["work_exact_err_i"] < 1e-11 and fx["work_exact_err_e"] < 1e-11
         assert fx["max_gauss"] <= 1e-17 and fx["max_divB"] <= 1e-17
-        assert fx["Qi_Qe_kinetic"] > 1.7 * oa["Qi_Qe_kinetic"]
+        fac = fx["dEk_i_over_dEk_e_end"] / oa["dEk_i_over_dEk_e_end"]
+        assert math.isclose(row["dEk_i_over_dEk_e_end_factor_fixed_over_orig"], fac, rel_tol=1e-9, abs_tol=1e-12)
+        assert 1.7 < fac < 2.3
+        if row["case"] == 3:
+            assert fac < 2.0
         assert abs(fx["dEe"]) < 2e-6
         assert 3.0e-5 < (oa["dBulk_e"] - fx["dBulk_e"]) < 4.5e-5
 
@@ -301,6 +345,18 @@ def check_shards_and_summary(shards: List[dict], summary: dict) -> dict:
         assert set(tb.keys()) == {16, 32, 64, 128}
         assert tb[16]["dEtot"] > tb[32]["dEtot"] > tb[64]["dEtot"] > tb[128]["dEtot"] > 0.0
         assert tb[16]["dBulk_e"] > tb[32]["dBulk_e"] > tb[64]["dBulk_e"] > tb[128]["dBulk_e"] > 0.0
+    th_shifts = summary["local_controls"]["thermal_control_shifts_32_minus_16"]
+    assert len(th_shifts) == 2
+    for entry in th_shifts:
+        b = entry["beta"]
+        tb = {r["ppc"]: r for r in th if math.isclose(r["beta"], b)}
+        s16s = [s for s in summary["strata"] if math.isclose(s["beta"], b) and s["ppc"] == 16]
+        s32s = [s for s in summary["strata"] if math.isclose(s["beta"], b) and s["ppc"] == 32]
+        for field in ("dEtot", "dEk_i", "dEk_e", "dEe", "dEb", "dBulk_i", "dBulk_e", "dRand_i", "dRand_e"):
+            assert math.isclose(entry["thermal_64x32_32_minus_16"][field], tb[32][field] - tb[16][field], rel_tol=1e-9, abs_tol=1e-12)
+            diffs = [s32[field + "_mean"] - s16[field + "_mean"] for s16, s32 in zip(s16s, s32s)]
+            assert math.isclose(entry["archive_32_minus_16_min"][field], min(diffs), rel_tol=1e-9, abs_tol=1e-12)
+            assert math.isclose(entry["archive_32_minus_16_max"][field], max(diffs), rel_tol=1e-9, abs_tol=1e-12)
 
     return {
         "total_runs": len(cases),
@@ -356,14 +412,14 @@ def run_tamper_tests(shards: List[dict], summary: dict, data_manifest: dict) -> 
             raise SystemExit(f"FAIL: tamper test {name} was NOT rejected!")
 
     sum_mut = copy.deepcopy(summary)
-    sum_mut["strata"][15]["Qi_Qe_kinetic"] += 0.01
+    sum_mut["strata"][15]["dEk_i_over_dEk_e_end"] += 0.01
     try:
         check_shards_and_summary(shards, sum_mut)
     except AssertionError:
         passed += 1
-        print("TAMPER T13_summary_QiQe: REJECTED")
+        print("TAMPER T13_summary_dEki_over_dEke_end: REJECTED")
     else:
-        raise SystemExit("FAIL: tamper test T13_summary_QiQe was NOT rejected!")
+        raise SystemExit("FAIL: tamper test T13_summary_dEki_over_dEke_end was NOT rejected!")
 
     sum_mut2 = copy.deepcopy(summary)
     sum_mut2["strata"][7]["sigma_c_f"] += 0.01
@@ -414,7 +470,7 @@ def main() -> int:
         f"Ee0_proj={EE0_ANALYTIC:.9e} (ret={HELMHOLTZ_RET:.6f}, max_err={stats['max_ee0_err']:.3e}) "
         f"max_sc0_err={stats['max_sc0_err']:.4f} step1_dEb_J0={STEP1_PRED_J0:.4e} Je_curlB_KE={JE_KE_CURLB:.4e}"
     )
-    print("STRATA_PPC_SUMMARY:")
+    print("STRATA_PPC_SUMMARY (endpoint t=133.32 ratios, NOT steady-state Qi/Qe):")
     for e in summary["extrapolations"]:
         cid = e["case"]
         s16 = summary["strata"][2 * cid]
@@ -422,10 +478,44 @@ def main() -> int:
         print(
             f"  c={cid} beta={e['beta']:.2f} imb={e['imbalance']:.1f} dx/lDe={e['dx_over_lambda_De']:.2f} | "
             f"dEt/|dEb|=({100*s16['dEtot_over_abs_dEb']:.2f}%,{100*s32['dEtot_over_abs_dEb']:.2f}%) | "
-            f"Qi/Qe=({s16['Qi_Qe_kinetic']:.4f},{s32['Qi_Qe_kinetic']:.4f}->extrap {e['Qi_Qe_kinetic_extrap_0']:.4f}+/-{e['Qi_Qe_kinetic_extrap_0_se']:.4f}) | "
-            f"sc_f=({s16['sigma_c_f']:+.4f},{s32['sigma_c_f']:+.4f}->extrap {e['sigma_c_f_extrap_0']:+.4f}) | "
-            f"K19={e['K19_Qi_Qe']:.4f}"
+            f"dEki/dEke_end=({s16['dEk_i_over_dEk_e_end']:.4f},{s32['dEk_i_over_dEk_e_end']:.4f}->extrap {e['dEk_i_over_dEk_e_end_extrap_0']:.4f}+/-{e['dEk_i_over_dEk_e_end_extrap_0_se']:.4f}) | "
+            f"sc_f=({s16['sigma_c_f']:+.4f},{s32['sigma_c_f']:+.4f}->extrap {e['sigma_c_f_extrap_0']:+.4f})"
         )
+    print("INTERMEDIATE_TIME_RATIO_PPC32 (ensemble-mean dEk_i(t)/dEk_e(t)):")
+    for cid in range(8):
+        s32 = summary["strata"][2 * cid + 1]
+        print(
+            f"  c={cid} n_neg={s32['dEk_i_over_dEk_e_n_neg_t_gt_0']:2d} | "
+            f"t>0=[{s32['dEk_i_over_dEk_e_min_t_gt_0']:+.4f}@{s32['dEk_i_over_dEk_e_min_t_gt_0_t']:.2f},{s32['dEk_i_over_dEk_e_max_t_gt_0']:+.4f}@{s32['dEk_i_over_dEk_e_max_t_gt_0_t']:.2f}] | "
+            f"t>=60=[{s32['dEk_i_over_dEk_e_min_t_ge_60']:+.4f}@{s32['dEk_i_over_dEk_e_min_t_ge_60_t']:.2f},{s32['dEk_i_over_dEk_e_max_t_ge_60']:+.4f}@{s32['dEk_i_over_dEk_e_max_t_ge_60_t']:.2f}] | "
+            f"end={s32['dEk_i_over_dEk_e_end']:+.4f}"
+        )
+    print("ELSASSER_MINUS_PPC32 (non-monotonic evolution):")
+    for cid in range(8):
+        s32 = summary["strata"][2 * cid + 1]
+        print(
+            f"  c={cid} E-(0)={s32['Elsasser_minus_0']:.4e} peak={s32['Elsasser_minus_peak']:.4e}@{s32['Elsasser_minus_peak_t']:.2f} "
+            f"min_after={s32['Elsasser_minus_min_after_peak']:.4e}@{s32['Elsasser_minus_min_after_peak_t']:.2f} "
+            f"end={s32['Elsasser_minus_f']:.4e} (end/0={s32['Elsasser_minus_end_over_init']:.3f}x pk/0={s32['Elsasser_minus_peak_over_init']:.3f}x)"
+        )
+    print("THERMAL_VS_ARCHIVE_32M16 (64x32 zero-wave control vs archive 32-16 range):")
+    for row in summary["local_controls"]["thermal_control_shifts_32_minus_16"]:
+        th_d = row["thermal_64x32_32_minus_16"]
+        mn_d = row["archive_32_minus_16_min"]
+        mx_d = row["archive_32_minus_16_max"]
+        print(
+            f"  beta={row['beta']:.2f} dEtot: th={th_d['dEtot']:+.3e} ar=[{mn_d['dEtot']:+.3e},{mx_d['dEtot']:+.3e}] | "
+            f"dEki: th={th_d['dEk_i']:+.3e} ar=[{mn_d['dEk_i']:+.3e},{mx_d['dEk_i']:+.3e}] | "
+            f"dEke: th={th_d['dEk_e']:+.3e} ar=[{mn_d['dEk_e']:+.3e},{mx_d['dEk_e']:+.3e}] | "
+            f"dBe: th={th_d['dBulk_e']:+.3e} ar=[{mn_d['dBulk_e']:+.3e},{mx_d['dBulk_e']:+.3e}]"
+        )
+    lit = summary["literature_context_not_comparable"]
+    print(
+        f"LIT_REF_NONCOMPARABLE (steady balanced K19 Eq.2, not comparable to endpoint dEki/dEke): "
+        f"beta_i=0.025->{lit['K19_Eq2_steady_balanced_beta_i_0p025_tau_1']:.4f} "
+        f"beta_i=0.100->{lit['K19_Eq2_steady_balanced_beta_i_0p100_tau_1']:.4f}"
+    )
+    print("RATIO_CAVEAT: SEs and 1/ppc extrapolations cover fixed-t=133.32 sampling variance only, NOT intermediate-time oscillations/sign reversals.")
     print("TAMPER_TESTS:")
     n_tamper = run_tamper_tests(shards, summary, data_manifest)
     print(f"VERDICT: PASS ({n_tamper}/{n_tamper} tamper tests rejected)")
