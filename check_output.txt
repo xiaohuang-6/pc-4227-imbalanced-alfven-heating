@@ -1,0 +1,32 @@
+DATA_MANIFEST: OK (7 gz files, 7540265 gz / 29312671 raw bytes)
+SOLVE_CPP_MD5: 09cf10e29988011193c770e57b33f8a9 (shared with PC-8963 #7317, PC-755 #7336, PC-4850)
+SOLVE_FIXED_SHA256: 3a198096de979251cfe79d36657bd6f37ede09b19997cee6dd8e1fb74bb249a4 (byte-identical to PC-755 #7336)
+ARCHIVE: 512/512 complete, failed=0, 16896 snapshots
+INVARIANTS: max_gauss=9.6974e-19 max_divB=2.5798e-18 max_etot_resid=5.2000e-11 max_rand_resid=1.0000e-11 max_spec_err=2.0908e-08 max_dP=9.8103e-06
+INIT_ANALYTIC: Eb0=0.007511040 (max_err=0.000e+00) Ee0_proj=4.267725940e-07 (ret=0.095284, max_err=4.134e-17) max_sc0_err=0.0082 step1_dEb_J0=-1.5093e-06 Je_curlB_KE=3.7733e-05
+STRATA_PPC_SUMMARY:
+  c=0 beta=0.05 imb=0.0 dx/lDe=9.32 | dEt/|dEb|=(7.84%,4.25%) | Qi/Qe=(0.1726,0.2241->extrap 0.2838+/-0.0067) | sc_f=(-0.0256,-0.0218->extrap -0.0179) | K19=0.0050
+  c=1 beta=0.05 imb=0.4 dx/lDe=9.32 | dEt/|dEb|=(7.65%,4.15%) | Qi/Qe=(0.1827,0.2317->extrap 0.2879+/-0.0086) | sc_f=(+0.1564,+0.1616->extrap +0.1667) | K19=0.0050
+  c=2 beta=0.05 imb=0.7 dx/lDe=9.32 | dEt/|dEb|=(7.50%,4.09%) | Qi/Qe=(0.2080,0.2646->extrap 0.3303+/-0.0094) | sc_f=(+0.3189,+0.3261->extrap +0.3333) | K19=0.0050
+  c=3 beta=0.05 imb=0.9 dx/lDe=9.32 | dEt/|dEb|=(7.33%,3.99%) | Qi/Qe=(0.2460,0.3059->extrap 0.3754+/-0.0074) | sc_f=(+0.4563,+0.4641->extrap +0.4719) | K19=0.0050
+  c=4 beta=0.20 imb=0.0 dx/lDe=4.66 | dEt/|dEb|=(6.54%,3.41%) | Qi/Qe=(0.2939,0.3455->extrap 0.4041+/-0.0076) | sc_f=(-0.0002,+0.0001->extrap +0.0004) | K19=0.0347
+  c=5 beta=0.20 imb=0.4 dx/lDe=4.66 | dEt/|dEb|=(6.58%,3.36%) | Qi/Qe=(0.3037,0.3586->extrap 0.4210+/-0.0078) | sc_f=(+0.1975,+0.2089->extrap +0.2203) | K19=0.0347
+  c=6 beta=0.20 imb=0.7 dx/lDe=4.66 | dEt/|dEb|=(6.62%,3.38%) | Qi/Qe=(0.3236,0.3738->extrap 0.4309+/-0.0080) | sc_f=(+0.3544,+0.3824->extrap +0.4104) | K19=0.0347
+  c=7 beta=0.20 imb=0.9 dx/lDe=4.66 | dEt/|dEb|=(6.52%,3.37%) | Qi/Qe=(0.3443,0.3979->extrap 0.4589+/-0.0068) | sc_f=(+0.4739,+0.5144->extrap +0.5549) | K19=0.0347
+TAMPER_TESTS:
+TAMPER T1_Eb0_analytic: REJECTED
+TAMPER T2_Ee0_Helmholtz: REJECTED
+TAMPER T3_Etot_balance: REJECTED
+TAMPER T4_random_identity: REJECTED
+TAMPER T5_gauss_bound: REJECTED
+TAMPER T6_divB_bound: REJECTED
+TAMPER T7_spectrum_norm: REJECTED
+TAMPER T8_momentum_drift: REJECTED
+TAMPER T9_Elsasser_sc0: REJECTED
+TAMPER T10_nan_injection: REJECTED
+TAMPER T11_incomplete_flag: REJECTED
+TAMPER T12_duplicate_key: REJECTED
+TAMPER T13_summary_QiQe: REJECTED
+TAMPER T14_summary_sigma_cf: REJECTED
+TAMPER T15_manifest_sha256: REJECTED
+VERDICT: PASS (15/15 tamper tests rejected)

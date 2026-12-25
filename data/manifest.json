@@ -1,0 +1,51 @@
+{
+  "compression": "gzip -9 -n",
+  "files": {
+    "problem.json.gz": {
+      "gz_bytes": 1432,
+      "gz_sha256": "8e320d5187c48304f609d9e89fa68fae79d80ff36af2c9c2a8f2f5aed9b37e2e",
+      "raw_bytes": 3479,
+      "raw_sha256": "57cc943e08cd8c6c3d42da9517ff52dc412f8d5a51e2a7018bcc910527a51e44"
+    },
+    "results_0.json.gz": {
+      "gz_bytes": 1875945,
+      "gz_sha256": "a10983204726f22092e44adf4ce25b4469828104cb504abbd58f60bf26936820",
+      "raw_bytes": 7283811,
+      "raw_sha256": "bc72734d6f11dd2ae31e366bef3b5d23dd78e67b223e78f159a3e447bfa6435e"
+    },
+    "results_1.json.gz": {
+      "gz_bytes": 1897938,
+      "gz_sha256": "6cba3c4b605e9ea405f34a17070c34593b36fbc91b710b4837e90537daf495e9",
+      "raw_bytes": 7331194,
+      "raw_sha256": "0a9f748973b7dc021be0016b289c686c3b14e7735e730286fb9abad86c07667d"
+    },
+    "results_2.json.gz": {
+      "gz_bytes": 1875027,
+      "gz_sha256": "631f582fe35092d0e4de002f12b70417f7d8003e69b50169aac7e5ae84e66fd5",
+      "raw_bytes": 7327323,
+      "raw_sha256": "6f965cb9805ebbaf0b202dc84610955ed431e62e5b0fe4d8b89d3e7582f556a4"
+    },
+    "results_3.json.gz": {
+      "gz_bytes": 1879579,
+      "gz_sha256": "c8b118886f55dc681e0c08e8743aea40d87acb6712863384dfd4db3483a76f81",
+      "raw_bytes": 7342418,
+      "raw_sha256": "03adcfa05b84e6d329c95f05bd2340b140e68637be74189a25aabd4b88db4e31"
+    },
+    "solve.cpp.gz": {
+      "gz_bytes": 4604,
+      "gz_sha256": "ef7a2512c6fe99dccee63bd32f7187d7dbd6409e2979b7ec973966a49618f2c0",
+      "raw_bytes": 10803,
+      "raw_sha256": "f43656dbda721baee2961cadf6a0d6cb3a0f2510bede960bf29fa8dc17764c24"
+    },
+    "solve_fixed.cpp.gz": {
+      "gz_bytes": 5740,
+      "gz_sha256": "dcc532dcc2c78a7735bf9bf517b3ebd64ad7bea1e4587a140dbc4b9f03118135",
+      "raw_bytes": 13643,
+      "raw_sha256": "3a198096de979251cfe79d36657bd6f37ede09b19997cee6dd8e1fb74bb249a4"
+    }
+  },
+  "problem_id": "PC-004227",
+  "schema": "pc-data-manifest-v1",
+  "total_gz_bytes": 7540265,
+  "total_raw_bytes": 29312671
+}
