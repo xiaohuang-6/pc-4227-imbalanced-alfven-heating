@@ -2627,7 +2627,19 @@
           "work_exact_err_e": 2.710505431213761e-20
         },
         "dEk_i_over_dEk_e_end_factor_fixed_over_orig": 2.190123035385293,
-        "single_run_note": "Single-run (rep = 1, ppc = 32) comparison; endpoint ratios and E_-(t_f)/E_-(0) are not ensemble means and E_-(t) is non-monotonic in time."
+        "single_run_note": "Single-run (rep = 1, ppc = 32) comparison; endpoint ratios and E_-(t_f)/E_-(0) are not ensemble means and E_-(t) is non-monotonic in time.",
+        "dEk_i_shift_fixed_minus_orig": 2.6337519999999957e-05,
+        "dEk_e_shift_orig_minus_fixed": 3.440967199999997e-05,
+        "dBulk_e_shift_orig_minus_fixed": 3.8450766e-05,
+        "dEk_e_shift_pct_below_Je_curlB_KE": 8.808623776297198,
+        "dBulk_e_shift_pct_above_Je_curlB_KE": 1.9009500699559985,
+        "dRand_i_shift_fixed_minus_orig": 2.802424299999998e-05,
+        "dRand_e_shift_fixed_minus_orig": 4.041092999999992e-06,
+        "dEk_i_factor_fixed_over_orig": 1.706051103343578,
+        "dEk_e_factor_orig_over_fixed": 1.2837382368517654,
+        "dEk_i_log_share_of_ratio_change": 0.681390575228047,
+        "dEk_e_log_share_of_ratio_change": 0.31860942477195325,
+        "factor_decomposition_note": "The missing initial electron current kinetic energy (m_e/2)<|curl dB|^2> = 3.7733e-5 matches only the electron-channel orig-minus-fixed shift (dEk_e shift is 2.0-17.7% below 3.7733e-5; dBulk_e shift is 1.9-9.2% above 3.7733e-5), giving electron factor 1.25x-1.33x. The larger ion gain (fixed-minus-orig dEk_i = +1.93e-5 to +3.92e-5) contributes 1.37x-1.73x and is not yet explained."
       },
       {
         "case": 3,
@@ -2694,7 +2706,19 @@
           "work_exact_err_e": 1.3552527156068805e-20
         },
         "dEk_i_over_dEk_e_end_factor_fixed_over_orig": 1.7232651361092381,
-        "single_run_note": "Single-run (rep = 1, ppc = 32) comparison; endpoint ratios and E_-(t_f)/E_-(0) are not ensemble means and E_-(t) is non-monotonic in time."
+        "single_run_note": "Single-run (rep = 1, ppc = 32) comparison; endpoint ratios and E_-(t_f)/E_-(0) are not ensemble means and E_-(t) is non-monotonic in time.",
+        "dEk_i_shift_fixed_minus_orig": 1.9274008000000082e-05,
+        "dEk_e_shift_orig_minus_fixed": 3.104698499999998e-05,
+        "dBulk_e_shift_orig_minus_fixed": 3.8865591999999994e-05,
+        "dEk_e_shift_pct_below_Je_curlB_KE": 17.720305798129722,
+        "dBulk_e_shift_pct_above_Je_curlB_KE": 3.00030823394469,
+        "dRand_i_shift_fixed_minus_orig": 2.7611422999999967e-05,
+        "dRand_e_shift_fixed_minus_orig": 7.818606000000003e-06,
+        "dEk_i_factor_fixed_over_orig": 1.3731711470322576,
+        "dEk_e_factor_orig_over_fixed": 1.2549529167093372,
+        "dEk_i_log_share_of_ratio_change": 0.5827097303599013,
+        "dEk_e_log_share_of_ratio_change": 0.41729026964009835,
+        "factor_decomposition_note": "The missing initial electron current kinetic energy (m_e/2)<|curl dB|^2> = 3.7733e-5 matches only the electron-channel orig-minus-fixed shift (dEk_e shift is 2.0-17.7% below 3.7733e-5; dBulk_e shift is 1.9-9.2% above 3.7733e-5), giving electron factor 1.25x-1.33x. The larger ion gain (fixed-minus-orig dEk_i = +1.93e-5 to +3.92e-5) contributes 1.37x-1.73x and is not yet explained."
       },
       {
         "case": 4,
@@ -2761,7 +2785,19 @@
           "work_exact_err_e": 2.99999985248732e-12
         },
         "dEk_i_over_dEk_e_end_factor_fixed_over_orig": 2.2649127494625123,
-        "single_run_note": "Single-run (rep = 1, ppc = 32) comparison; endpoint ratios and E_-(t_f)/E_-(0) are not ensemble means and E_-(t) is non-monotonic in time."
+        "single_run_note": "Single-run (rep = 1, ppc = 32) comparison; endpoint ratios and E_-(t_f)/E_-(0) are not ensemble means and E_-(t) is non-monotonic in time.",
+        "dEk_i_shift_fixed_minus_orig": 3.915101999999999e-05,
+        "dEk_e_shift_orig_minus_fixed": 3.615423000000021e-05,
+        "dBulk_e_shift_orig_minus_fixed": 4.11882351e-05,
+        "dEk_e_shift_pct_below_Je_curlB_KE": 4.185253785380329,
+        "dBulk_e_shift_pct_above_Je_curlB_KE": 9.155700263415014,
+        "dRand_i_shift_fixed_minus_orig": 3.683149999999993e-05,
+        "dRand_e_shift_fixed_minus_orig": 5.033989999999938e-06,
+        "dEk_i_factor_fixed_over_orig": 1.7255471947351304,
+        "dEk_e_factor_orig_over_fixed": 1.3125765301424712,
+        "dEk_i_log_share_of_ratio_change": 0.6673027932474217,
+        "dEk_e_log_share_of_ratio_change": 0.3326972067525785,
+        "factor_decomposition_note": "The missing initial electron current kinetic energy (m_e/2)<|curl dB|^2> = 3.7733e-5 matches only the electron-channel orig-minus-fixed shift (dEk_e shift is 2.0-17.7% below 3.7733e-5; dBulk_e shift is 1.9-9.2% above 3.7733e-5), giving electron factor 1.25x-1.33x. The larger ion gain (fixed-minus-orig dEk_i = +1.93e-5 to +3.92e-5) contributes 1.37x-1.73x and is not yet explained."
       },
       {
         "case": 7,
@@ -2828,7 +2864,19 @@
           "work_exact_err_e": 6.000000152208036e-12
         },
         "dEk_i_over_dEk_e_end_factor_fixed_over_orig": 2.10052350908096,
-        "single_run_note": "Single-run (rep = 1, ppc = 32) comparison; endpoint ratios and E_-(t_f)/E_-(0) are not ensemble means and E_-(t) is non-monotonic in time."
+        "single_run_note": "Single-run (rep = 1, ppc = 32) comparison; endpoint ratios and E_-(t_f)/E_-(0) are not ensemble means and E_-(t) is non-monotonic in time.",
+        "dEk_i_shift_fixed_minus_orig": 3.5933799999999985e-05,
+        "dEk_e_shift_orig_minus_fixed": 3.697702000000024e-05,
+        "dBulk_e_shift_orig_minus_fixed": 3.95778259e-05,
+        "dEk_e_shift_pct_below_Je_curlB_KE": 2.004722903159102,
+        "dBulk_e_shift_pct_above_Je_curlB_KE": 4.887846991482849,
+        "dRand_i_shift_fixed_minus_orig": 3.416767000000002e-05,
+        "dRand_e_shift_fixed_minus_orig": 2.600809999999754e-06,
+        "dEk_i_factor_fixed_over_orig": 1.578636481772704,
+        "dEk_e_factor_orig_over_fixed": 1.3305935428036046,
+        "dEk_i_log_share_of_ratio_change": 0.6151572744048475,
+        "dEk_e_log_share_of_ratio_change": 0.38484272559515276,
+        "factor_decomposition_note": "The missing initial electron current kinetic energy (m_e/2)<|curl dB|^2> = 3.7733e-5 matches only the electron-channel orig-minus-fixed shift (dEk_e shift is 2.0-17.7% below 3.7733e-5; dBulk_e shift is 1.9-9.2% above 3.7733e-5), giving electron factor 1.25x-1.33x. The larger ion gain (fixed-minus-orig dEk_i = +1.93e-5 to +3.92e-5) contributes 1.37x-1.73x and is not yet explained."
       }
     ],
     "thermal_baseline_64x32_t133p32": [

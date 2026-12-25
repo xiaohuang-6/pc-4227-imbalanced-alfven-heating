@@ -31,6 +31,11 @@ ELSASSER_MINUS_PPC32 (non-monotonic evolution):
   c=5 E-(0)=1.8258e-04 peak=1.8258e-04@0.00 min_after=9.3242e-05@133.32 end=9.3242e-05 (end/0=0.511x pk/0=1.000x)
   c=6 E-(0)=9.2574e-05 peak=1.2044e-04@58.32 min_after=6.9252e-05@120.84 end=7.1229e-05 (end/0=0.769x pk/0=1.301x)
   c=7 E-(0)=3.2568e-05 peak=1.0700e-04@62.52 min_after=4.8518e-05@120.84 end=5.4817e-05 (end/0=1.683x pk/0=3.285x)
+FULL_CORNER_FACTOR_DECOMP (rep=1, ppc=32; Je_curlB_KE=3.7733e-5 matches electron channel only; larger ion gain not yet explained):
+  c=0 ion_shift=+2.634e-05 ion_fac=1.706x (68.1% log) | e_shift=+3.441e-05 (8.81% below Je_KE) dBe_shift=+3.845e-05 (+1.90% vs Je_KE) e_fac=1.284x (31.9% log) | ratio_fac=2.190x
+  c=3 ion_shift=+1.927e-05 ion_fac=1.373x (58.3% log) | e_shift=+3.105e-05 (17.72% below Je_KE) dBe_shift=+3.887e-05 (+3.00% vs Je_KE) e_fac=1.255x (41.7% log) | ratio_fac=1.723x
+  c=4 ion_shift=+3.915e-05 ion_fac=1.726x (66.7% log) | e_shift=+3.615e-05 (4.19% below Je_KE) dBe_shift=+4.119e-05 (+9.16% vs Je_KE) e_fac=1.313x (33.3% log) | ratio_fac=2.265x
+  c=7 ion_shift=+3.593e-05 ion_fac=1.579x (61.5% log) | e_shift=+3.698e-05 (2.00% below Je_KE) dBe_shift=+3.958e-05 (+4.89% vs Je_KE) e_fac=1.331x (38.5% log) | ratio_fac=2.101x
 THERMAL_VS_ARCHIVE_32M16 (64x32 zero-wave control vs archive 32-16 range):
   beta=0.05 dEtot: th=-7.666e-06 ar=[-7.047e-06,-6.892e-06] | dEki: th=-1.049e-07 ar=[+5.660e-06,+6.405e-06] | dEke: th=-5.501e-06 ar=[-1.161e-05,-1.076e-05] | dBe: th=-4.216e-06 ar=[-4.905e-06,-4.482e-06]
   beta=0.20 dEtot: th=-6.883e-06 ar=[-7.031e-06,-6.747e-06] | dEki: th=-8.264e-07 ar=[+4.425e-06,+5.401e-06] | dEke: th=-1.570e-06 ar=[-9.771e-06,-9.463e-06] | dBe: th=-1.401e-05 ar=[-1.403e-05,-1.397e-05]

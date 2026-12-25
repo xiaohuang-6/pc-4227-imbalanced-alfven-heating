@@ -331,12 +331,37 @@ def check_shards_and_summary(shards: List[dict], summary: dict) -> dict:
         assert fx["work_exact_err_i"] < 1e-11 and fx["work_exact_err_e"] < 1e-11
         assert fx["max_gauss"] <= 1e-17 and fx["max_divB"] <= 1e-17
         fac = fx["dEk_i_over_dEk_e_end"] / oa["dEk_i_over_dEk_e_end"]
+        ion_fac = fx["dEk_i"] / oa["dEk_i"]
+        elec_fac = oa["dEk_e"] / fx["dEk_e"]
+        dki_shift = fx["dEk_i"] - oa["dEk_i"]
+        dke_shift = oa["dEk_e"] - fx["dEk_e"]
+        dbe_shift = oa["dBulk_e"] - fx["dBulk_e"]
+        dri_shift = fx["dRand_i"] - oa["dRand_i"]
+        dre_shift = fx["dRand_e"] - oa["dRand_e"]
+        pct_below = 100.0 * (JE_KE_CURLB - dke_shift) / JE_KE_CURLB
+        pct_above = 100.0 * (dbe_shift - JE_KE_CURLB) / JE_KE_CURLB
+        assert math.isclose(ion_fac * elec_fac, fac, rel_tol=1e-12, abs_tol=1e-15)
         assert math.isclose(row["dEk_i_over_dEk_e_end_factor_fixed_over_orig"], fac, rel_tol=1e-9, abs_tol=1e-12)
+        assert math.isclose(row["dEk_i_factor_fixed_over_orig"], ion_fac, rel_tol=1e-9, abs_tol=1e-12)
+        assert math.isclose(row["dEk_e_factor_orig_over_fixed"], elec_fac, rel_tol=1e-9, abs_tol=1e-12)
+        assert math.isclose(row["dEk_i_shift_fixed_minus_orig"], dki_shift, rel_tol=1e-9, abs_tol=1e-12)
+        assert math.isclose(row["dEk_e_shift_orig_minus_fixed"], dke_shift, rel_tol=1e-9, abs_tol=1e-12)
+        assert math.isclose(row["dBulk_e_shift_orig_minus_fixed"], dbe_shift, rel_tol=1e-9, abs_tol=1e-12)
+        assert math.isclose(row["dEk_e_shift_pct_below_Je_curlB_KE"], pct_below, rel_tol=1e-9, abs_tol=1e-12)
+        assert math.isclose(row["dBulk_e_shift_pct_above_Je_curlB_KE"], pct_above, rel_tol=1e-9, abs_tol=1e-12)
+        assert math.isclose(row["dRand_i_shift_fixed_minus_orig"], dri_shift, rel_tol=1e-9, abs_tol=1e-12)
+        assert math.isclose(row["dRand_e_shift_fixed_minus_orig"], dre_shift, rel_tol=1e-9, abs_tol=1e-12)
+        assert math.isclose(row["dEk_i_log_share_of_ratio_change"], math.log(ion_fac) / math.log(fac), rel_tol=1e-9, abs_tol=1e-12)
+        assert math.isclose(row["dEk_e_log_share_of_ratio_change"], math.log(elec_fac) / math.log(fac), rel_tol=1e-9, abs_tol=1e-12)
         assert 1.7 < fac < 2.3
+        assert 1.35 < ion_fac < 1.75
+        assert 1.2 < elec_fac < 1.35
+        assert 1.9e-5 < dki_shift < 4.0e-5
+        assert 0.0 < pct_below < 20.0
         if row["case"] == 3:
             assert fac < 2.0
         assert abs(fx["dEe"]) < 2e-6
-        assert 3.0e-5 < (oa["dBulk_e"] - fx["dBulk_e"]) < 4.5e-5
+        assert 3.0e-5 < dbe_shift < 4.5e-5
 
     th = summary["local_controls"]["thermal_baseline_64x32_t133p32"]
     assert len(th) == 8
@@ -497,6 +522,16 @@ def main() -> int:
             f"  c={cid} E-(0)={s32['Elsasser_minus_0']:.4e} peak={s32['Elsasser_minus_peak']:.4e}@{s32['Elsasser_minus_peak_t']:.2f} "
             f"min_after={s32['Elsasser_minus_min_after_peak']:.4e}@{s32['Elsasser_minus_min_after_peak_t']:.2f} "
             f"end={s32['Elsasser_minus_f']:.4e} (end/0={s32['Elsasser_minus_end_over_init']:.3f}x pk/0={s32['Elsasser_minus_peak_over_init']:.3f}x)"
+        )
+    print("FULL_CORNER_FACTOR_DECOMP (rep=1, ppc=32; Je_curlB_KE=3.7733e-5 matches electron channel only; larger ion gain not yet explained):")
+    for row in summary["local_controls"]["full_t133p32_orig_vs_fixed_rep1_ppc32"]:
+        print(
+            f"  c={row['case']} ion_shift={row['dEk_i_shift_fixed_minus_orig']:+.3e} "
+            f"ion_fac={row['dEk_i_factor_fixed_over_orig']:.3f}x ({100*row['dEk_i_log_share_of_ratio_change']:.1f}% log) | "
+            f"e_shift={row['dEk_e_shift_orig_minus_fixed']:+.3e} ({row['dEk_e_shift_pct_below_Je_curlB_KE']:.2f}% below Je_KE) "
+            f"dBe_shift={row['dBulk_e_shift_orig_minus_fixed']:+.3e} ({row['dBulk_e_shift_pct_above_Je_curlB_KE']:+.2f}% vs Je_KE) "
+            f"e_fac={row['dEk_e_factor_orig_over_fixed']:.3f}x ({100*row['dEk_e_log_share_of_ratio_change']:.1f}% log) | "
+            f"ratio_fac={row['dEk_i_over_dEk_e_end_factor_fixed_over_orig']:.3f}x"
         )
     print("THERMAL_VS_ARCHIVE_32M16 (64x32 zero-wave control vs archive 32-16 range):")
     for row in summary["local_controls"]["thermal_control_shifts_32_minus_16"]:
